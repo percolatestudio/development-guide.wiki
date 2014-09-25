@@ -1,3 +1,4 @@
+*Excerpt cut from a DM post that I think we should formalize*
 
 ### Writing Client/Server libraries with common interfaces
 
