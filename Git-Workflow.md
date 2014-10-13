@@ -13,3 +13,20 @@
 6. When deployed to production, all `accepted` tickets are closed.
 
 If a ticket fails testing at any point (including after deployment to production), it's re-opened, re-assigned, all `fixed`/`confirmed`/`accepted` labels are cleared, and moved back to the "Up Next" milestone.
+
+## Branches.
+
+- Basic process is the git-flow model: http://nvie.com/posts/a-successful-git-branching-model/
+
+- All work done to `devel`. Tests should always pass, `devel` should always "work". 
+
+- Feature branches are taken of devel, named `issueno-some-descriptive-name`. E.g. `362-refactor-flip-counts`
+
+- Hotfixes are named `hotfix-issueno-descriptive-name`.
+
+- Release branches are named `release-weekX` where X is the week of year that the release branch was created in.
+
+- Once the release branch is made, all tickets are moved to "Current Release" and all further commits for the release should be made to the release branch. `devel` is now free for further development.
+
+- When the release is done to production, the release branched is merged (`no-ff`) to `master`, the tickets are closed, and the release branch is deleted.
+
