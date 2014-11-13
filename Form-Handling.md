@@ -2,7 +2,7 @@
 
 The idea is to handle forms in a very simple and transparent way with a minimum of magic.
 
-The keystone is the `FormWatcher` library, that essentially takes a form and serializes it reactively.
+The keystone is the `BoundForm` helper, that puts down a form and binds it's output into a reactive dictionary.
 
 Additionally, we've settled on some state handling patterns that attempt to avoid the session and be less global.
 
@@ -37,59 +37,49 @@ Template.X.helpers({
 
 Then you can use `{{#if template.open.get}}` inside your template's HTML. (XXX: if https://github.com/meteor/meteor/issues/2923 is fixed, we could make this a global helper too?).
 
-## Form Watcher
+## Bound Forms
 
-The `form-watcher` packages exports two symbols of interest: the `FormWatcher` -- a reactive dictionary that reads a form and contains a key per named field for the form. Secondly a `{{#WatchedForm}}` helper that creates a `<form>` tag and wires a watcher up to it.
+The `bound-form` package exports a `{{#BoundForm}}` helper, that you should use to put down forms when you want to reactively change depending on their value. You should pass a reactive dictionary for the form to write to, and optionally, some initial state for that dict.
 
-So, if you attach a `formWatcher` to the template instance (see above), you can wire it up with:
+So, if you attach a `document` reactive-dict to the template instance (see above), you can wire it up with:
 
 ```
-{{#WatchedForm class="foo" formWatcher=template.formWatcher}}
+{{#BoundForm class="foo" document=form.document}}
   <input name="title" value="{{title}}">
   <input name="description" value="{{description}}">
-{{/WatchedForm}}
+{{/BoundForm}}
 ```
 
-This form will add two values to the watcher, which will reactively update as the user modifies the form. If you call `this.formWatcher.all()`[1], you'll get back `{title: 'xxx', description: 'yyy'}`. No attempt is made to "objectize" the result -- it is a simple key-value object (appropriate to pass into `LocalCollection._modify(doc, {$set: ...});`).
+This form will add two values to the `document`, which will reactively update as the user modifies the form. If you call `this.document.all()`[1], you'll get back `{title: 'xxx', description: 'yyy'}`. Form elements can have dotted names, and will attempt to update the relevant property in a *non-destructive* way.
 
 ## Non form document state
 
-If you want to store state on your edited document that doesn't correspond to a form field (e.g. information returned from embedly on flips edit), then the standard pattern is to use a `CheckedReactiveDict` (a reactive dict with a schema):
+If you want to store state on your edited document that doesn't correspond to a form field (e.g. information returned from embedly on flips edit), then you can put it into the `document` dictionary also.
 
 ```
-Template.X.created = function() {
-  // note which fields on the form you'll be setting and their default values
-  this.flipState = new CheckedReactiveDict(
-    {content: {type: 'text', text: {}}, 
-    {content: Flips.ContentSchema}
-  );
-}
+Template.X.events({
+  'click .js-show-thumbnail: function(e, template) {
+    template.document.set('showThumbnail', true);
+  }
+});
+
+## Initial document state
+
+If you have some initial document state (the `.init()` for the model or perhaps the document being edited), you can pass it into the bound form as `initial`. 
+
 ```
+{{#BoundForm class="foo" document=form.document initial=this}}
+```
+
+The idea behind this pattern is that by the time the form is being rendered you are guaranteed that the document will be loaded (or else the form fields will be wrong anyway!).
 
 ## Using current document state
 
-You'll commonly need to drive UI based on the current state of the document being edited. This'll be a composite of the initial state of the document (the data context of the page), the current state of the form, and any extra state you've set.
+Following the above pattern, the `document` dictionary will contain the composite state of the page, factoring in the initial state and any changes driven by the form or otherwise.
 
-The pattern to make this available is to add a "current doc" function to the template:
+If your document in an `ExtendedReactiveDict`, use `document.all()` to get the current state.
 
-```
-Template.X.created = function() {
-  var self = this;
-
-  self.currentFlip = function() {
-    var flip = EJSON.clone(Blaze.getData(self.view));
-    // first apply the flip state
-    LocalCollection._modify(flip, {$set: self.flipState.all()});
-    // then apply the form state
-    LocalCollection._modify(flip, {$set: self.formWatcher.all()});
-    return flip;
-  }
-}
-```
-
-Then e.g. `{{template.currentFlip.title}}` can be used where-ever on the page safe in the knowledge that the intended title is displayed.
-
-When the form is submitted, it's `template.currentFlip()` that you want to use.
+If you only need one property, you can take advantage of per-field reactivity and use `document.get('field')`.
 
 ## Passing state into child templates.
 
@@ -101,11 +91,14 @@ If child templates are going to read an set state, make it explicit and pass the
 Template.subTemplate.created = function() {
   // grab whichever state fields the subtemplate needs to access
   this.flipState = this.data.parent.flipState;
-  this.currentFlip = this.data.parent.currentFlip;
 }
 ```
 
-Then you can maintain a consistent API everywhere (always use `template.currentFlip()` for instance).
+Then you can maintain a consistent API everywhere (always use `template.flipState.get()` for instance).
+
+## Checkboxes -- type casting
+
+Usually you want checkboxes to represent `Boolean`s or `Array`s. To do so, add `data-type="Boolean"` to the input element. Then the bound form will do the sensible thing when serializing the form (standard form serializing can be a head scratcher).
 
 ## Other state on templates
 
@@ -155,4 +148,4 @@ Template.X.helpers({
 
 It stops more than one of `Template.X` being used but this is fine in most cases.
 
-[1] `.all()` is an `ExtendedReactiveDict` property that `FormWatcher` inherits -- it returns a reactive object with all keys.
+[1] `.all()` is an `ExtendedReactiveDict` property -- usually you'll want to use one of them rather than a reactive dict. XXX: PR to core?
