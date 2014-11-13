@@ -1,4 +1,4 @@
-*note this is still in flux*
+*note this is still in flux* See https://github.com/percolatestudio/verso-web/issues/889
 
 The idea is to handle forms in a very simple and transparent way with a minimum of magic.
 
@@ -62,6 +62,7 @@ Template.X.events({
     template.document.set('showThumbnail', true);
   }
 });
+```
 
 ## Initial document state
 
