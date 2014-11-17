@@ -1,6 +1,6 @@
 ## Package lifecycle
 
-Packages typically start their life as functionality required for a specific project. As they evolve and it becomes clear other projects could benefit from the functionality, the package should be published privately (as a submodule). If the decision is later made that the package might benefit the community at large and we are happy with maintaining it - it then should be published to atmosphere and supported.
+Packages typically start their life as functionality required for a specific project. As they evolve and it becomes clear other projects could benefit from the functionality, the package should be published privately (as a git submodule). If the decision is later made that the package might benefit the community at large and we are happy with maintaining it - it then should be published to atmosphere and supported.
 
 In general, there will be a project that is 'driving a package forward'. In other words, the package was probably born as part of this project, and feature development is driven by this project. In this case, it's ok to leave the package in the project as a submodule for convenience, even if new versions are pushed to atmosphere.
 
