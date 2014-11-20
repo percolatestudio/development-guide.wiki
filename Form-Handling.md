@@ -44,9 +44,9 @@ The `bound-form` package exports a `{{#BoundForm}}` helper, that you should use 
 So, if you attach a `document` reactive-dict to the template instance (see above), you can wire it up with:
 
 ```
-{{#BoundForm class="foo" document=form.document}}
-  <input name="title" value="{{title}}">
-  <input name="description" value="{{description}}">
+{{#BoundForm class="foo" document=template.document}}
+  <input name="title" value="{{template.document.get 'title'}}">
+  <input name="description" value="{{template.document.get 'description'}}">
 {{/BoundForm}}
 ```
 
@@ -69,7 +69,7 @@ Template.X.events({
 If you have some initial document state (the `.init()` for the model or perhaps the document being edited), you can pass it into the bound form as `initial`. 
 
 ```
-{{#BoundForm class="foo" document=form.document initial=this}}
+{{#BoundForm class="foo" document=template.document initial=this}}
 ```
 
 The idea behind this pattern is that by the time the form is being rendered you are guaranteed that the document will be loaded (or else the form fields will be wrong anyway!).
@@ -91,7 +91,7 @@ If child templates are going to read an set state, make it explicit and pass the
 
 Template.subTemplate.created = function() {
   // grab whichever state fields the subtemplate needs to access
-  this.flipState = this.data.parent.flipState;
+  this.document = this.data.parent.document;
 }
 ```
 
