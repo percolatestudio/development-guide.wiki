@@ -20,7 +20,7 @@ Finally, 'Class Methods' are typically attached to the `CollectionName` namespac
 
 ### Schema (collection-name-schema.js)
 
-Currently we use SimpleSchema to enforce data integrity. An old convention is to define an `init` function that will return a transformed and cleaned (with defaults set) Object. This is written as
+Currently we use SimpleSchema to enforce data integrity. An old convention is to define an `init` function that will return a transformed and cleaned (with defaults set) 'Model'. This is written as
 
 ```
 CollectionName.init = function(doc) {
