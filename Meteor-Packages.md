@@ -12,7 +12,7 @@ To summarize, the lifecycle of a "percolate" package `X` developed as part of a 
 
 2. Some time later after some amount of stabilization -- `X` is needed in project `Z`. percolatestudio/X is created on github, and `X` is added as a submodule to both `Y` and `Z`. Both projects are anchored to `master` at this point.
 
-  The package is public but not on atmosphere. Others can use it at their own risk but it's undocumented, subject to drastic change and in no way polished.
+  The package is public but not on atmosphere. Others can use it at their own risk but it's subject to drastic change and in no way polished.
 
 3. Once the API and package stabilizes to the point where we can say it's supported, `percolate:X` is published to atmosphere, and the submodule is removed from `Y` and `Z`.
 
