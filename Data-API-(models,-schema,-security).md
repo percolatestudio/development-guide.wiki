@@ -4,6 +4,19 @@ We form our data API around the collection name. For a small API, you may use on
 
 ### Transform/Initialization/Misc (collection-name.js)
 
+We use `CollectionModel` to define a transform that is applied to documents as they come out of the database. This just typically means we attach some functions to the documents enabling them to act as 'Models'. These are defined like
+
+``
+CollectionItemName = CollectionModel.extend({ /* functions */ });
+``
+
+Then attached to the collection like
+
+```
+CollectionName = new Meteor.Collection('collectionName', CollectionItemName.getTransformOptions());
+```
+
+Finally, 'Class Methods' are typically attached to the `CollectionName` namespace in this file, as well as other miscellaneous code that belongs near the collection.
 
 ### Schema (collection-name-schema.js)
 
