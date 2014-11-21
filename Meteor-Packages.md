@@ -4,9 +4,19 @@ Packages typically start their life as functionality required for a specific pro
 
 In general, there will be a project that is 'driving a package forward'. In other words, the package was probably born as part of this project, and feature development is driven by this project. In this case, it's ok to leave the package in the project as a submodule for convenience, even if new versions are pushed to atmosphere.
 
-1. Create `packages/foo` and begin development.
-2. In order to share `foo` with other projects, create a git repo for it (it's ok if this is public) and within the project, make it a submodule (instead of just a directory).
-3. When it's time to share `foo` with the world, publish the package to atmosphere (remembering to add an `release/X.Y.Z` tag). Within `foo`'s main parent project, either retain `foo` as a submodule to make development easier, or instead add it as an atmosphere package.
+To summarize, the lifecycle of a "percolate" package `X` developed as part of a project `Y` goes something like this.
+
+1. The package is added manually to the project via `meteor create --package X` inside `Y`. 
+
+  The package is directly checked into `Y`'s git repository, work progresses on `X` over time.
+
+2. Some time later after some amount of stabilization -- `X` is needed in project `Z`. percolatestudio/X is created on github, and `X` is added as a submodule to both `Y` and `Z`. Both projects are anchored to `master` at this point.
+
+  The package is public but not on atmosphere. Others can use it at their own risk but it's undocumented, subject to drastic change and in no way polished.
+
+3. Once the API and package stabilizes to the point where we can say it's supported, `percolate:X` is published to atmosphere, and the submodule is removed from `Y` and `Z`.
+
+4. If further development is needed on `X` in `Y`, `X` is re-added as a submodule, anchored to the `devel` branch of `X`. Releases can happen in this state.
 
 ## Do's/Don'ts
 
