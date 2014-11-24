@@ -100,10 +100,10 @@ CollectionName.mutate = {
 We enforce mutating data only via methods by writing
 
 ```
-CollectionName.allow({
-  insert: function() { return false; },
-  update: function() { return false; },
-  remove: function() { return false; }
+CollectionName.deny({
+  insert: function() { return true; },
+  update: function() { return true; },
+  remove: function() { return true; }
 });
 ```
 
