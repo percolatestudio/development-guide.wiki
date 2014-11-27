@@ -4,16 +4,13 @@ We form our data API around the collection name. For a small API, you may use on
 
 ### Transform/Initialization/Misc (collection-name.js)
 
-We use `CollectionModel` to define a transform that is applied to documents as they come out of the database. This just typically means we attach some functions to the documents enabling them to act as 'Models'. These are defined like
-
-``
-CollectionItemName = CollectionModel.extend({ /* functions */ });
-``
-
-Then attached to the collection like
+We use [collection-helpers](https://atmospherejs.com/dburles/collection-helpers) to define a transform that is applied to documents as they come out of the database. This just typically means we attach some functions to the documents enabling them to act as 'Models'. If we have a collection `CollectionName`, then:
 
 ```
-CollectionName = new Meteor.Collection('collectionName', CollectionItemName.getTransformOptions());
+CollectionName = new Meteor.Collection('collectionName');
+CollectionName.helpers({
+  ...
+});
 ```
 
 Finally, 'Class Methods' are typically attached to the `CollectionName` namespace in this file, as well as other miscellaneous code that belongs near the collection.
@@ -24,7 +21,7 @@ Currently we use SimpleSchema to enforce data integrity. An old convention is to
 
 ```
 CollectionName.init = function(doc) {
-  return new CollectionName(CollectionName.Schema.clean(_.extend({}, doc), {filter: false, trimStrings: false}));
+  return CollectionName._transform(CollectionName.Schema.clean(_.extend({}, doc), {filter: false, trimStrings: false}));
 };
 ```
 
