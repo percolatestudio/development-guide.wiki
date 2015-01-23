@@ -14,7 +14,7 @@
 
 If a ticket fails testing at any point (including after deployment to production), it's re-opened, re-assigned, all `fixed`/`confirmed`/`accepted` labels are cleared, and moved back to the "Up Next" milestone.
 
-## Branches.
+# Branches
 
 - Basic process is the git-flow model: http://nvie.com/posts/a-successful-git-branching-model/
 
@@ -29,4 +29,12 @@ If a ticket fails testing at any point (including after deployment to production
 - Once the release branch is made, all tickets are moved to "Current Release" and all further commits for the release should be made to the release branch. `devel` is now free for further development.
 
 - When the release is done to production, the release branched is merged (`no-ff`) to `master`, the tickets are closed, and the release branch is deleted.
+
+## Cleaning up branches
+
+We should do periodic cleanups of our branches. A good rule of thumb is once a branch has been merged to master, it's *probably* ok to remove it and after a couple of weeks it's *definitely* ok.
+
+There is a great tool called [git-sweep](https://github.com/myint/git-sweep/) that will delete local branches that it finds have been merged into master (as well as deleting the corresponding remote branch). Install it with `pip install git-sweep3k`, then run  `git sweep --skip=devel`, it'll give you a chance to review which branches it will delete.
+
+Github also has great online tooling to removing branches. Remember, if branches have been deleted from the remote but they're still checked out on your local repository, run `git fetch --prune` to remove the local branches.
 
