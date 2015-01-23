@@ -36,5 +36,5 @@ We should do periodic cleanups of our branches. A good rule of thumb is once a b
 
 There is a great tool called [git-sweep](https://github.com/myint/git-sweep/) that will delete local branches that it finds have been merged into master (as well as deleting the corresponding remote branch). Install it with `pip install git-sweep3k`, then run  `git sweep --skip=devel`, it'll give you a chance to review which branches it will delete.
 
-Github also has great online tooling to removing branches. Remember, if branches have been deleted from the remote, run `git fetch --prune` or `git gc` to remove the local references. There doesn't seem to be a great tool to remove local branches that no longer exist on the remote. If you find one, update this wiki and post your solution to slack.
+Github also has great online [tooling](https://github.com/percolatestudio/verso-web/branches) to review and remove branches. Remember, if branches have been deleted from the remote, run `git fetch --prune` or `git gc` to remove the local references. There doesn't seem to be a great tool to remove local branches that no longer exist on the remote. If you find one, update this wiki and post your solution to slack.
 
