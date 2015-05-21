@@ -1,0 +1,3 @@
+We lint and include tests for all projects. For javascript, we use `eslint`. Use the appropriate `eslintrc` files found in [here](https://github.com/percolatestudio/development-guide/tree/master/) . We use `mocha` to test javascript projects.
+
+For Meteor, we use it's built in `tinytest` runner. We use a githook found [here](https://github.com/percolatestudio/development-guide/tree/master/meteor/tests) to enforce passing tests and linting.
