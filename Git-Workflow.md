@@ -32,6 +32,8 @@ If a ticket fails testing at any point (including after deployment to production
 
 - When the release is done to production, the release branched is merged (`no-ff`) to `master`, the tickets are closed, and the release branch is deleted.
 
+[1] This makes it easy to do code review on branches. Ideally you'd just convert the original ticket to a PR (this can be done), but the problem is that GH auto-closes the PR when it's merged, which we don't want given we don't close the ticket until it hits production.
+
 ## Cleaning up branches
 
 We should do periodic cleanups of our branches. A good rule of thumb is once a branch has been merged to master, it's *probably* ok to remove it and after a couple of weeks it's *definitely* ok.
@@ -39,5 +41,3 @@ We should do periodic cleanups of our branches. A good rule of thumb is once a b
 There is a great tool called [git-sweep](https://github.com/myint/git-sweep/) that will delete local branches that it finds have been merged into master (as well as deleting the corresponding remote branch). Install it with `pip install git-sweep3k`, then run  `git sweep --skip=devel`, it'll give you a chance to review which branches it will delete.
 
 Github also has great online [tooling](https://github.com/percolatestudio/verso-web/branches) to review and remove branches. Remember, if branches have been deleted from the remote, run `git fetch --prune` to remove the local references. There doesn't seem to be a great tool to remove local branches that no longer exist on the remote. If you find one, update this wiki and post your solution to slack.
-
-[1] This makes it easy to do code review on branches. Ideally you'd just convert the original ticket to a PR (this can be done), but the problem is that GH auto-closes the PR when it's merged, which we don't want given we don't close the ticket until it hits production.
