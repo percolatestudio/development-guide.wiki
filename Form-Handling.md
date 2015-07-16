@@ -24,7 +24,6 @@ Template.X.helpers({
 
 This is a pattern that should be supported natively by Views in a future version of Blaze. But for now it means that you can be very explicit and local about state.
 
-**XXX: is this a good idea? I haven't decided**
 If you attach a few state variables to a template, it can be a good idea to create a helper for the instance:
 
 ```
@@ -35,7 +34,9 @@ Template.X.helpers({
 });
 ```
 
-Then you can use `{{#if template.open.get}}` inside your template's HTML. (XXX: if https://github.com/meteor/meteor/issues/2923 is fixed, we could make this a global helper too?).
+(Perhaps there should be a global helper for this? Is there??)
+
+Then you can use `{{#if template.open.get}}` inside your template's HTML. 
 
 ## Bound Forms
 
